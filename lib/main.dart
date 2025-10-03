@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:recipebook/data/recipes.dart';
+import 'package:recipebook/widgets/recipe_card.dart';
 
 void main() {
   runApp(const MyApp());
@@ -28,7 +30,16 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: Center(),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Center(
+          child: ListView.separated(
+            itemCount: recipes.length,
+            itemBuilder: (_, int index) => RecipeCard(recipe: recipes[index]),
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
+          ),
+        ),
+      ),
     );
   }
 }
