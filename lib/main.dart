@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:recipebook/data/recipes.dart';
 import 'package:recipebook/widgets/recipe_card.dart';
+import 'package:recipebook/details_page.dart';
+
+const recipeTitleTagPrefix = 'recipe-title';
 
 void main() {
   runApp(const MyApp());
@@ -35,7 +38,20 @@ class HomePage extends StatelessWidget {
         child: Center(
           child: ListView.separated(
             itemCount: recipes.length,
-            itemBuilder: (_, int index) => RecipeCard(recipe: recipes[index]),
+            itemBuilder: (_, int index) {
+              final heroTag = '$recipeTitleTagPrefix$index';
+              return GestureDetector(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          DetailsPage(recipe: recipes[index], heroTag: heroTag),
+                    ),
+                  );
+                },
+                child: RecipeCard(recipe: recipes[index], heroTag: heroTag),
+              );
+            },
             separatorBuilder: (_, _) => const SizedBox(height: 10),
           ),
         ),

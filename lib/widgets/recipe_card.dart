@@ -3,8 +3,9 @@ import 'package:recipebook/data/recipes.dart';
 
 class RecipeCard extends StatelessWidget {
   final Recipe recipe;
+  final String heroTag;
 
-  const RecipeCard({super.key, required this.recipe});
+  const RecipeCard({super.key, required this.recipe, required this.heroTag});
 
   @override
   Widget build(BuildContext context) {
@@ -29,15 +30,21 @@ class RecipeCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: Text(
-                  recipe.name,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                child: Hero(
+                  tag: heroTag,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: Text(
+                      recipe.name,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
+                      maxLines: 1,
+                    ),
                   ),
-                  overflow: TextOverflow.ellipsis,
-                  softWrap: false,
-                  maxLines: 1,
                 ),
               ),
               const SizedBox(width: 15),
