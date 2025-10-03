@@ -12,7 +12,13 @@ class DetailsPage extends StatelessWidget {
     appBar: AppBar(
       title: Hero(
         tag: heroTag,
-        child: Material(color: Colors.transparent, child: Text(recipe.name)),
+        child: Material(
+          color: Colors.transparent,
+          child: Text(
+            recipe.name,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+        ),
       ),
     ),
     body: Padding(
